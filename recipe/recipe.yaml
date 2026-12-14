@@ -1,5 +1,5 @@
 context:
-  version: "4.0.1"
+  version: "4.1.0"
   python_min: "3.9"
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/Gurobi/gurobi-logtools/archive/v${{ version }}.tar.gz
-  sha256: 5599e5d3d250f0f51be68ca1a06bfcea9e51b024a954cb612943072892b42375
+  sha256: d1d3583c4a6ab4a34a115732580e9e9b92edbf2458649d9720c9ba731760b3b4
 
 build:
   script: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation
@@ -17,40 +17,41 @@ build:
 
 requirements:
   host:
-  - python ${{ python_min }}.*
-  - hatchling
-  - pip
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
   run:
-  - python >=${{ python_min }}
-  - ipywidgets 
-  - nbformat >=4.2.0
-  - numpy
-  - pandas
-  - plotly
-  - xlsxwriter
+    - python >=${{ python_min }}
+    - ipywidgets
+    - nbformat >=4.2.0
+    - numpy
+    - pandas
+    - plotly
+    - xlsxwriter
 
 tests:
-- python:
-    imports:
-    - gurobi_logtools
-    
-    pip_check: true
-    python_version:
-      - ${{ python_min }}.*
-- script:
-    - pytest -n auto -vvv
-  requirements:
+  - python:
+      imports:
+        - gurobi_logtools
+
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+  - script:
+      - pytest -n auto -vvv
+    requirements:
       run:
         - pytest
         - pytest-xdist
         - python ${{ python_min }}.*
-  files:
+    files:
       source:
         - .
 about:
   homepage: https://github.com/Gurobi/gurobi-logtools
   summary: Gurobi log file tools for parsing and exploring data
-  description: "**gurobi-logtools**, you can extract information from Gurobi log files and generate [pandas DataFrames](https://pandas.pydata.org/) or Excel worksheets for further processing.  We also include a plot method which combines the power of interactive dashboards through [`ipywidgets`](https://ipywidgets.readthedocs.io/en/stable/) and plotting functions from [`plotly.express`](https://plotly.com/python/plotly-express/), making it easy to explore your data and results!"
+  description: "**gurobi-logtools**, you can extract information from Gurobi log files and generate [pandas DataFrames](https://pandas.pydata.org/) or Excel worksheets for further processing.  We also include a plot method which combines the power of interactive dashboards through [`ipywidgets`](https://ipywidgets.readthedocs.io/en/stable/)
+    and plotting functions from [`plotly.express`](https://plotly.com/python/plotly-express/), making it easy to explore your data and results!"
   license: "Apache-2.0"
   license_file: LICENSE
 
